@@ -1,0 +1,27 @@
+import express from "express";
+import dbconnect from "./db.js";
+import registerrouter from "./routes/registerroute.js";
+import loginrouter from "./routes/loginroute.js";
+import authroute from "./routes/authroute.js";
+import dotenv from "dotenv"
+
+dotenv.config();
+
+const app = express();
+
+app.use(express.json());
+app.use(express.urlencoded({
+    extended: true
+}));
+
+dbconnect()
+
+app.use("/signupuser", registerrouter);
+
+app.use('/loginuser', loginrouter);
+
+app.use('/auth', authroute)
+
+app.listen(3000, () => {
+    console.log("Server is running on port 3000");
+});
