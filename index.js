@@ -4,10 +4,16 @@ import registerrouter from "./routes/registerroute.js";
 import loginrouter from "./routes/loginroute.js";
 import authroute from "./routes/authroute.js";
 import dotenv from "dotenv"
-
-dotenv.config();
+import cors from 'cors';
 
 const app = express();
+
+app.use(cors());
+app.use(cors({
+    origin: 'http://localhost:5173'
+}));
+
+dotenv.config();
 
 app.use(express.json());
 app.use(express.urlencoded({

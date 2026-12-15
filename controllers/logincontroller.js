@@ -19,7 +19,7 @@ const loginuserfunc = async (req, res) => {
         console.log(loginuser)
 
         if (!loginuser) {
-            return res.status(404).json({
+            return res.json({
                 success: false,
                 message: "Email not registered"
             });
@@ -27,7 +27,7 @@ const loginuserfunc = async (req, res) => {
         const pswdstatus = await bcrypt.compare(password, loginuser.password)
 
         if (!pswdstatus) {
-            return res.status(400).json({
+            return res.json({
                 success: false,
                 message: "Incorrect password"
             });
@@ -39,12 +39,13 @@ const loginuserfunc = async (req, res) => {
         }, process.env.SECRETJWTCODE, {
             expiresIn: '7d'
         })
-        res.status(201).json({
+        res.json({
+            success: true,
             message: "succeful login",
             token
         })
     } catch (err) {
-        return res.status(500).json({
+        res.json({
             success: false,
             message: err.message
         });

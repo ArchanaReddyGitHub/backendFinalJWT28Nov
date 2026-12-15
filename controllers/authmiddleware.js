@@ -20,18 +20,20 @@ const authmiddle = (req, res, next) => {
     try {
         const token = req.headers.token
         if (!token) {
-            return res.status(401).json({
+            res.json({
                 success: false,
                 message: "unauthorised  user"
             })
-        }
-        const decodetoken = JWT.verify(token, process.env.SECRETJWTCODE);
-        req.userId = decodetoken.id
+        } else {
+            const decodetoken = JWT.verify(token, process.env.SECRETJWTCODE);
+            req.userId = decodetoken.id
 
-        console.log("decodetoken is: ", decodetoken)
-        next()
+            console.log("decodetoken is: ", decodetoken)
+            next()
+        }
+
     } catch (e) {
-        return res.status(401).json({
+        res.json({
             success: false,
             message: "Invalid or expired token"
         });
