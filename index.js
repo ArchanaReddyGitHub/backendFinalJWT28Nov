@@ -7,6 +7,7 @@ import dotenv from "dotenv"
 import cors from 'cors';
 
 const app = express();
+let portno = process.env.PORT;
 
 app.use(cors());
 app.use(cors({
@@ -28,6 +29,6 @@ app.use('/loginuser', loginrouter);
 
 app.use('/auth', authroute)
 
-app.listen(3000, () => {
+app.listen(portno, () => {
     console.log("Server is running on port 3000");
 });
