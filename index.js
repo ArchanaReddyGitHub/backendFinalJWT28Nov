@@ -11,7 +11,7 @@ let portno = process.env.PORT;
 
 app.use(cors());
 app.use(cors({
-    origin: 'https://frondendfinalpractice.onrender.com/'
+    origin: 'https://frondendfinalpractice.onrender.com'
 }));
 
 dotenv.config();
